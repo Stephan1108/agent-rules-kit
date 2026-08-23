@@ -6,7 +6,7 @@
 
 将一份规则文件加入项目，即可让 AI Agent 在每个新对话中获得一致的工作边界、项目上下文和完成标准。这些模板旨在减少重复提示、规则遗漏和无关返工。
 
-![Agent Default Rules](../resource/cover.png)
+![Agent Default Rules](../Resource/cover.png)
 
 ## 快速开始
 
