@@ -6,6 +6,8 @@ Reusable, bilingual `AGENTS.md` templates for coding, research, image generation
 
 Add one rules file to your project to give AI agents consistent working boundaries, project context, and completion standards in every conversation. The templates are designed to reduce repeated prompts, missed constraints, and unnecessary rework.
 
+![Agent Default Rules](resource/cover.png)
+
 ## Quick Start
 
 1. Choose the rules file that matches your task:
