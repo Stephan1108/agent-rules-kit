@@ -36,7 +36,7 @@ Analysis or planning requests do not authorize edits or external actions. A clea
 **How the agent should respond**
 
 - Check the latest official docs instead of relying on memory.
-- Separate native support from import or copy-based workarounds.
+- Separate native support from import or config-based workarounds.
 - Cite each factual claim and include the date checked when useful.
 - Clearly call out anything that could not be verified.
 - Return the comparison only. Do not edit files or change external systems.
@@ -69,19 +69,21 @@ Subdirectory rules should include only what is unique to that directory. Do not 
 
 ## Use With Different Agents
 
-- **Codex, Kimi Code CLI, and DeepSeek Harness:** Use `AGENTS.md` in the project root.
-- **Qwen Code:** Its default rules file is `QWEN.md`. It can also read an existing `AGENTS.md`.
-- **Claude Code:** It reads `CLAUDE.md` by default. It does not automatically read `AGENTS.md`. Create `CLAUDE.md` in the project root and add `@AGENTS.md` to reuse the same rules.
-- **TRAE:** It supports `AGENTS.md` in the project root. When the agent mentions or reads files in a subdirectory, it also includes rule files in that directory, including `AGENTS.md`. You can still use `project_rules.md` and `user_rules.md` for TRAE-specific project and personal rules.
+- **Codex, Cursor, GitHub Copilot, Google Antigravity, OpenCode, Kimi Code CLI, and DeepSeek Harness:** Place `AGENTS.md` directly in the project root (and subdirectories when needed).
+- **Qwen Code:** Defaults to `QWEN.md` and also reads `AGENTS.md`.
+- **Gemini CLI:** Defaults to `GEMINI.md`; set `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json` to reuse `AGENTS.md`.
+- **Claude Code:** Reads `CLAUDE.md` by default; create `CLAUDE.md` in the project root with `@AGENTS.md` to import the shared rules.
+- **TRAE:** Supports `AGENTS.md` in the project root and loads subdirectory rule files on demand alongside `project_rules.md` and `user_rules.md`.
 
-See the [project overview](../../README.md#how-agent-files-differ-across-ai-tools) for file names, layered loading behavior, and official sources.
+See the [Agent Tool Compatibility table](../../README.md#agent-tool-compatibility) for file names, layered loading behavior, and official sources.
 
 ## Add Project and Business Rules
 
-The shared General rules guide the agent’s basic behavior. They should not contain business logic for one project. Keep business rules in a separate file and always link to it from the main project instructions. This prevents the agent from missing them in a new conversation when the user does not mention them again.
-
-Copy this comment to the bottom of your project’s `AGENTS.md`. Replace the path, then remove the comment markers:
+The shared General rules guide the agent’s baseline behavior and should stay free of project-specific domain logic. Store terminology, templates, and business rules in separate docs and reference them in a short section at the bottom of your project’s `AGENTS.md`:
 
 ```md
-<!-- Follow the additional rules in `business-rules.md`. -->
+## Project Context
+
+- **Terminology & style:** Follow `docs/style-guide.md`.
+- **Domain rules:** Read `docs/business-rules.md` before drafting external deliverables.
 ```

@@ -71,19 +71,21 @@ your-image-project/
 
 ## 在不同 Agent 中使用
 
-- **Codex、Kimi Code CLI、DeepSeek Harness**：可以直接使用项目根目录中的 `AGENTS.md`。
+- **Codex、Cursor、GitHub Copilot、Google Antigravity、OpenCode、Kimi Code CLI、DeepSeek Harness**：可直接使用项目根目录（及子目录）中的 `AGENTS.md`。
 - **Qwen Code**：默认规则文件是 `QWEN.md`，同时兼容读取已有的 `AGENTS.md`。
-- **Claude Code**：默认读取 `CLAUDE.md`，不会直接自动读取 `AGENTS.md`。可在项目根目录创建一个 `CLAUDE.md` 并写入 `@AGENTS.md`，复用同一套规则。
-- **TRAE**：支持项目根目录的 `AGENTS.md`；当 Agent 提及或读取子目录中的文件时，会自动纳入该子目录的规则文件（包括 `AGENTS.md`）。仍可配合 `project_rules.md` 和 `user_rules.md` 管理 TRAE 专属的项目与个人规则。
+- **Gemini CLI**：默认读取 `GEMINI.md`；可在 `.gemini/settings.json` 中配置 `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` 直接复用 `AGENTS.md`。
+- **Claude Code**：默认读取 `CLAUDE.md`；可在项目根目录创建 `CLAUDE.md` 并写入 `@AGENTS.md` 导入同一套规则。
+- **TRAE**：支持项目根目录的 `AGENTS.md`，并在读取子目录文件时按需纳入子目录规则，可与 `project_rules.md`、`user_rules.md` 配合使用。
 
-各产品的文件名、层级加载方式和官方资料见[项目说明](../../README.md#各个大模型的-ai-agent-文档的使用差异)。
+各产品的文件名、层级加载方式和官方资料见[Agent 工具兼容性表](../README.md#agent-工具兼容性)。
 
 ## 补充品牌与视觉规则
 
-通用 Image 规则只约束图片生成和编辑方式，不应承载某个品牌或活动独有的视觉规范。建议将 Logo 用法、标准色、禁用方式、字体、产品外观和渠道规格保存在独立文档中，并在主指令文件里始终引用它。
-
-可将下面的注释示例复制到项目的 `AGENTS.md` 底部，替换为真实路径后取消注释：
+通用 Image 规则只约束图片生成和编辑方式，不应混入单一品牌或活动的视觉规范。建议将 Logo 用法、标准色、禁用方式、字体、产品外观和渠道规格保存在独立文档中，并在项目 `AGENTS.md` 底部追加简短引用段落（替换为真实路径）：
 
 ```md
-<!-- 其他品牌与视觉规则请遵循 `brand-image-rules.md`。 -->
+## 项目补充约定
+
+- **品牌与视觉规范：** 色彩、字体与 Logo 使用遵循 `docs/brand-image-rules.md`。
+- **渠道交付规格：** 画幅比例、裁切安全区与导出格式遵循 `docs/channel-specs.md`。
 ```

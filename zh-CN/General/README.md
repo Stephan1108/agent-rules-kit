@@ -36,7 +36,7 @@
 **Agent 应如何处理**
 
 - 将支持状态视为时效性信息，查询当前官方文档，不依赖记忆直接回答。
-- 区分原生支持与通过导入、复制其他规则文件实现的兼容方式。
+- 区分原生支持与通过导入、配置映射实现的兼容方式。
 - 为每项事实提供对应来源，必要时注明核实日期。
 - 无法验证的内容明确标注为推断或信息缺口。
 - 直接返回对比结果，不修改文件，也不操作外部系统。
@@ -69,19 +69,21 @@ your-project/
 
 ## 在不同 Agent 中使用
 
-- **Codex、Kimi Code CLI、DeepSeek Harness**：可以直接使用项目根目录中的 `AGENTS.md`。
+- **Codex、Cursor、GitHub Copilot、Google Antigravity、OpenCode、Kimi Code CLI、DeepSeek Harness**：可直接使用项目根目录（及子目录）中的 `AGENTS.md`。
 - **Qwen Code**：默认规则文件是 `QWEN.md`，同时兼容读取已有的 `AGENTS.md`。
-- **Claude Code**：默认读取 `CLAUDE.md`，不会直接自动读取 `AGENTS.md`。可在项目根目录创建一个 `CLAUDE.md` 并写入 `@AGENTS.md`，复用同一套规则。
-- **TRAE**：支持项目根目录的 `AGENTS.md`；当 Agent 提及或读取子目录中的文件时，会自动纳入该子目录的规则文件（包括 `AGENTS.md`）。仍可配合 `project_rules.md` 和 `user_rules.md` 管理 TRAE 专属的项目与个人规则。
+- **Gemini CLI**：默认读取 `GEMINI.md`；可在 `.gemini/settings.json` 中配置 `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` 直接复用 `AGENTS.md`。
+- **Claude Code**：默认读取 `CLAUDE.md`；可在项目根目录创建 `CLAUDE.md` 并写入 `@AGENTS.md` 导入同一套规则。
+- **TRAE**：支持项目根目录的 `AGENTS.md`，并在读取子目录文件时按需纳入子目录规则，可与 `project_rules.md`、`user_rules.md` 配合使用。
 
-各产品的文件名、层级加载方式和官方资料见[项目说明](../../README.md#各个大模型的-ai-agent-文档的使用差异)。
+各产品的文件名、层级加载方式和官方资料见[Agent 工具兼容性表](../README.md#agent-工具兼容性)。
 
 ## 补充项目与业务规则
 
-通用规则只约束 Agent 的基础工作方式，不应承载某个项目独有的业务逻辑。建议把业务规则保存在独立文档中，并在项目的主指令文件里始终引用它，避免新对话因用户没有再次提及而遗漏。
-
-可将下面的注释示例复制到项目的 `AGENTS.md` 底部，替换为真实路径后取消注释：
+通用规则只约束 Agent 的基础工作方式，不应直接混入某个项目独有的业务逻辑。建议把术语表、输出模板与业务规则保存在独立文档中，并在项目 `AGENTS.md` 底部追加一个简短引用段落（替换为真实路径）：
 
 ```md
-<!-- 其他规则请遵循 `business-rules.md`。 -->
+## 项目补充约定
+
+- **术语与写作规范：** 遵循 `docs/style-guide.md`。
+- **业务规则：** 输出正式方案或对外材料前先阅读 `docs/business-rules.md`。
 ```

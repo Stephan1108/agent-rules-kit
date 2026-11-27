@@ -6,6 +6,7 @@ These are default collaboration rules for AI coding agents. Add the rules file t
 
 The rules help prevent common issues:
 
+- Editing code when the user only asked for a code review, explanation, or root-cause analysis
 - Starting implementation before requirements are clear
 - Treating guesses as facts or business rules
 - Expanding the scope without approval
@@ -14,7 +15,7 @@ The rules help prevent common issues:
 
 ## Core Principles
 
-- Implement clear, safe requests directly. Propose materially unconfirmed decisions first.
+- Answer review, debugging analysis, and architecture questions without editing files; implement clear, safe requests directly and propose materially unconfirmed decisions first.
 - Prefer configuration and reuse existing solutions.
 - Separate facts from assumptions. Do not invent business rules.
 - Change only what the current task needs.
@@ -68,19 +69,21 @@ Subdirectory rules should include only what is unique to that directory. Do not 
 
 ## Use With Different Coding Agents
 
-- **Codex, Kimi Code CLI, and DeepSeek Harness:** Use `AGENTS.md` in the project root.
-- **Qwen Code:** Its default rules file is `QWEN.md`. It can also read an existing `AGENTS.md`.
-- **Claude Code:** It reads `CLAUDE.md` by default. It does not automatically read `AGENTS.md`. Create `CLAUDE.md` in the project root and add `@AGENTS.md` to reuse the same rules.
-- **TRAE:** It supports `AGENTS.md` in the project root. When the agent mentions or reads files in a subdirectory, it also includes rule files in that directory, including `AGENTS.md`. You can still use `project_rules.md` and `user_rules.md` for TRAE-specific project and personal rules.
+- **Codex, Cursor, GitHub Copilot, Google Antigravity, OpenCode, Kimi Code CLI, and DeepSeek Harness:** Place `AGENTS.md` directly in the project root (and subdirectories when needed).
+- **Qwen Code:** Defaults to `QWEN.md` and also reads `AGENTS.md`.
+- **Gemini CLI:** Defaults to `GEMINI.md`; set `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json` to reuse `AGENTS.md`.
+- **Claude Code:** Reads `CLAUDE.md` by default; create `CLAUDE.md` in the project root with `@AGENTS.md` to import the shared rules.
+- **TRAE:** Supports `AGENTS.md` in the project root and loads subdirectory rule files on demand alongside `project_rules.md` and `user_rules.md`.
 
-See the [project overview](../../README.md#how-agent-files-differ-across-ai-tools) for file names, layered loading behavior, and official sources.
+See the [Agent Tool Compatibility table](../../README.md#agent-tool-compatibility) for file names, layered loading behavior, and official sources.
 
-## Add Business Rules
+## Add Commands and Business Rules
 
-The shared Coding rules guide how the agent works. They should not contain business logic for one project. Keep business rules in a separate file and always link to it from the main project instructions. This helps the agent find those rules in a new conversation, even when the user does not mention them again.
-
-Copy this comment to the bottom of your project’s `AGENTS.md`. Replace the path, then remove the comment markers:
+The shared Coding rules guide how the agent works, while verification commands and domain rules belong to each repository. Append a short section to the bottom of your project’s `AGENTS.md` with your real commands and doc paths:
 
 ```md
-<!-- Follow the additional rules in `business-rules.md`. -->
+## Project Context
+
+- **Verification commands:** Run `pnpm test`, `pnpm lint`, and `pnpm typecheck` before claiming completion.
+- **Architecture & domain rules:** Read `docs/architecture.md` and `docs/business-rules.md` before changing core logic.
 ```

@@ -63,12 +63,12 @@ State whether the delivery is a final image, an option, or a draft that needs ap
 
 ## Default Rules
 
-**No clear request to act → Analyze or propose only.  
-Clear request to create or edit → Act without unnecessary confirmation.  
-Unclear task type → Identify whether this is generation or editing.  
-Reference provided → Keep its key details.  
-Missing non-critical detail → Use a reasonable default.  
-Material direction with no safe default → Offer options first.  
-Local edit → Change only the requested variables.  
-Text included → Use and verify the exact copy.  
-Final delivery → Check it for the real channel.**
+- **No clear request to act** → Analyze or propose only.
+- **Clear request to create or edit** → Act without unnecessary confirmation.
+- **Unclear task type** → Identify whether this is generation or editing.
+- **Reference provided** → Keep its key details.
+- **Missing non-critical detail** → Use a reasonable default.
+- **Material direction with no safe default** → Offer options first.
+- **Local edit** → Change only the requested variables.
+- **Text included** → Use and verify the exact copy.
+- **Final delivery** → Check it for the real channel.

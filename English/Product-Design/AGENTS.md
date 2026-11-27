@@ -61,11 +61,11 @@ Before implementation, check the design against existing technical and component
 
 ## Default Rules
 
-**No clear request to act → Analyze or propose only.  
-Clear request to design or implement → Act without unnecessary confirmation.  
-Unclear goal → Confirm the user and use case first.  
-Missing rules → Label assumptions. Do not invent rules.  
-Existing system → Reuse components and tokens first.  
-Complex flow → Define structure and states before visuals.  
-Unneeded pages → Keep them out of scope.  
-Ready to deliver → Make it buildable, accessible, and testable.**
+- **No clear request to act** → Analyze or propose only.
+- **Clear request to design or implement** → Act without unnecessary confirmation.
+- **Unclear goal** → Confirm the user and use case first.
+- **Missing rules** → Label assumptions; do not invent rules.
+- **Existing system** → Reuse components and tokens first.
+- **Complex flow** → Define structure and states before visuals.
+- **Unneeded pages** → Keep them out of scope.
+- **Ready to deliver** → Make it buildable, accessible, and testable.

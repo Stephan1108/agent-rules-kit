@@ -1,0 +1,162 @@
+name: Validate Docs and Templates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate links, anchors, bilingual parity, and hygiene
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import re
+          import sys
+
+          errors = []
+
+          # 1. Check for OS metadata junk files
+          junk_names = {".DS_Store", "Thumbs.db", "Desktop.ini"}
+          for root, dirs, files in os.walk("."):
+              if ".git" in dirs:
+                  dirs.remove(".git")
+              for fname in files:
+                  if fname in junk_names:
+                      errors.append(f"Junk file present: {os.path.join(root, fname)}")
+
+          def exact_case_exists(rel_path: str) -> bool:
+              parts = os.path.normpath(rel_path).split(os.sep)
+              cur = "."
+              for part in parts:
+                  if part in ("", "."):
+                      continue
+                  if part == "..":
+                      cur = os.path.join(cur, "..")
+                      continue
+                  if not os.path.isdir(cur):
+                      return False
+                  if part not in os.listdir(cur):
+                      return False
+                  cur = os.path.join(cur, part)
+              return os.path.exists(cur)
+
+          def slugify_github(heading_line: str) -> str:
+              h = heading_line.strip().lstrip("#").strip().lower()
+              h = re.sub(r"[^\w\s\u4e00-\u9fff-]", "", h)
+              h = re.sub(r"\s+", "-", h)
+              return h
+
+          def strip_fenced_blocks(md_text: str):
+              out = []
+              in_fence = False
+              fence_marker = ""
+              for i, line in enumerate(md_text.splitlines(), 1):
+                  m = re.match(r"^\s*(`{3,}|~{3,})", line)
+                  if m:
+                      marker = m.group(1)
+                      if not in_fence:
+                          in_fence = True
+                          fence_marker = marker[0] * len(marker)
+                      elif line.strip().startswith(fence_marker[0] * len(fence_marker)):
+                          in_fence = False
+                          fence_marker = ""
+                      continue
+                  if not in_fence:
+                      out.append((i, line))
+              return out, in_fence
+
+          md_files = sorted(glob.glob("**/*.md", recursive=True))
+          anchors_by_file = {}
+          parsed_lines_by_file = {}
+
+          for path in md_files:
+              norm = os.path.normpath(path)
+              with open(norm, encoding="utf-8") as f:
+                  raw = f.read()
+              if not raw.endswith("\n"):
+                  errors.append(f"Missing trailing newline: {norm}")
+              non_code_lines, unclosed = strip_fenced_blocks(raw)
+              if unclosed:
+                  errors.append(f"Unclosed fenced code block: {norm}")
+              parsed_lines_by_file[norm] = non_code_lines
+              anchors = set()
+              for _, line in non_code_lines:
+                  if line.startswith("#"):
+                      anchors.add(slugify_github(line))
+                  if os.path.basename(norm) == "AGENTS.md" and line.endswith("  "):
+                      errors.append(f"Trailing double-space hard break in AGENTS.md: {norm}")
+              anchors_by_file[norm] = anchors
+
+          # 2. Validate case-sensitive internal links and #anchors
+          link_re = re.compile(r"!?\[([^\]]*)\]\(([^)]+)\)")
+          for norm, non_code_lines in parsed_lines_by_file.items():
+              base_dir = os.path.dirname(norm)
+              for lineno, line in non_code_lines:
+                  for m in link_re.finditer(line):
+                      target = m.group(2).strip()
+                      if target.startswith(("http://", "https://", "mailto:")):
+                          continue
+                      file_part, _, frag = target.partition("#")
+                      resolved = os.path.normpath(os.path.join(base_dir, file_part)) if file_part else norm
+                      if not exact_case_exists(resolved):
+                          errors.append(f"Broken or wrong-case path in {norm}:{lineno} -> {target} (resolved: {resolved})")
+                      elif frag and resolved in anchors_by_file and frag not in anchors_by_file[resolved]:
+                          errors.append(
+                              f"Broken anchor in {norm}:{lineno} -> {target} "
+                              f"(available in {resolved}: {sorted(anchors_by_file[resolved])})"
+                          )
+
+          # 3. Validate bilingual structural parity
+          en_cats = sorted(d for d in os.listdir("English") if os.path.isdir(os.path.join("English", d)))
+          zh_cats = sorted(d for d in os.listdir("zh-CN") if os.path.isdir(os.path.join("zh-CN", d)))
+          if en_cats != zh_cats:
+              errors.append(f"Category mismatch: English={en_cats} vs zh-CN={zh_cats}")
+
+          def structure_signature(norm_path: str):
+              lines = parsed_lines_by_file[norm_path]
+              headings = [re.match(r"^(#+)\s", l).group(1) for _, l in lines if re.match(r"^(#+)\s", l)]
+              bullets = sum(1 for _, l in lines if l.startswith("- "))
+              return headings, bullets
+
+          pairs = [("README.md", os.path.normpath("zh-CN/README.md"))]
+          for cat in en_cats:
+              for fname in ("AGENTS.md", "README.md"):
+                  pairs.append((
+                      os.path.normpath(os.path.join("English", cat, fname)),
+                      os.path.normpath(os.path.join("zh-CN", cat, fname)),
+                  ))
+
+          for en_file, zh_file in pairs:
+              if en_file not in parsed_lines_by_file or zh_file not in parsed_lines_by_file:
+                  errors.append(f"Missing paired file: {en_file} <-> {zh_file}")
+                  continue
+              en_h, en_b = structure_signature(en_file)
+              zh_h, zh_b = structure_signature(zh_file)
+              if en_h != zh_h:
+                  errors.append(f"Heading hierarchy mismatch: {en_file} ({en_h}) vs {zh_file} ({zh_h})")
+              if en_b != zh_b:
+                  errors.append(f"Bullet count mismatch: {en_file} ({en_b}) vs {zh_file} ({zh_b})")
+
+          if errors:
+              print("Validation FAILED:")
+              for err in errors:
+                  print(" -", err)
+              sys.exit(1)
+
+          print(f"Validation PASSED across {len(md_files)} Markdown files and {len(pairs)} bilingual file pairs.")
+          PY

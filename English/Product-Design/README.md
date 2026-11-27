@@ -73,19 +73,21 @@ Subdirectory rules should include only what is unique to that feature, platform,
 
 ## Use With Different Agents
 
-- **Codex, Kimi Code CLI, and DeepSeek Harness:** Use `AGENTS.md` in the project root.
-- **Qwen Code:** Its default rules file is `QWEN.md`. It can also read an existing `AGENTS.md`.
-- **Claude Code:** It reads `CLAUDE.md` by default. It does not automatically read `AGENTS.md`. Create `CLAUDE.md` in the project root and add `@AGENTS.md` to reuse the same rules.
-- **TRAE:** It supports `AGENTS.md` in the project root. When the agent mentions or reads files in a subdirectory, it also includes rule files in that directory, including `AGENTS.md`. You can still use `project_rules.md` and `user_rules.md` for TRAE-specific project and personal rules.
+- **Codex, Cursor, GitHub Copilot, Google Antigravity, OpenCode, Kimi Code CLI, and DeepSeek Harness:** Place `AGENTS.md` directly in the project root (and subdirectories when needed).
+- **Qwen Code:** Defaults to `QWEN.md` and also reads `AGENTS.md`.
+- **Gemini CLI:** Defaults to `GEMINI.md`; set `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json` to reuse `AGENTS.md`.
+- **Claude Code:** Reads `CLAUDE.md` by default; create `CLAUDE.md` in the project root with `@AGENTS.md` to import the shared rules.
+- **TRAE:** Supports `AGENTS.md` in the project root and loads subdirectory rule files on demand alongside `project_rules.md` and `user_rules.md`.
 
-See the [project overview](../../README.md#how-agent-files-differ-across-ai-tools) for file names, layered loading behavior, and official sources.
+See the [Agent Tool Compatibility table](../../README.md#agent-tool-compatibility) for file names, layered loading behavior, and official sources.
 
 ## Add Product and Design System Rules
 
-The shared Product Design rules guide the design process. They should not contain business logic or design system details for one product. Keep role permissions, state flows, component standards, tokens, content rules, and platform constraints in a separate file. Always link to it from the main project instructions.
-
-Copy this comment to the bottom of your project’s `AGENTS.md`. Replace the path, then remove the comment markers:
+The shared Product Design rules guide the design process and should stay independent of a single product’s domain logic or tokens. Keep role permissions, state flows, component standards, design tokens, copy rules, and platform constraints in separate docs and reference them at the bottom of your project’s `AGENTS.md`:
 
 ```md
-<!-- Follow the additional product and design rules in `product-design-rules.md`. -->
+## Project Context
+
+- **Design system & tokens:** Reuse components and tokens defined in `docs/design-system.md`.
+- **Product & role rules:** Check `docs/product-design-rules.md` for permissions, state flows, and copy standards.
 ```
