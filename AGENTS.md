@@ -33,7 +33,7 @@ Agent tool filenames, hierarchy rules, and precedence change over time:
 - Use exact case-sensitive relative paths (such as `Resource/cover.png`) so links work on both macOS and case-sensitive platforms like GitHub and Linux.
 - Update relative `#anchor` fragments in both languages whenever section headings change.
 - Never commit OS metadata files (`.DS_Store`, `Thumbs.db`, `Desktop.ini`) or sensitive data.
-- Run the validation checks in `.github/workflows/validate.yml` before claiming completion.
+- Verify local links, heading anchors, bilingual structure, and repository hygiene before claiming completion.
 
 ## Default Rules
 
