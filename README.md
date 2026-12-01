@@ -1,14 +1,10 @@
 # Agent Default Rules
 
-English | [简体中文](zh-CN/README.md)
+![English (current language)](https://img.shields.io/badge/English-grey) [![切换到简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](zh-CN/README.md) [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Templates: 4](https://img.shields.io/badge/Templates-4-blue)](#rule-types) [![Download ZIP](https://img.shields.io/badge/Download-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
 
 Reusable, bilingual `AGENTS.md` templates for coding, research, image generation, and product design.
 
 Add one rules file to your project to give AI agents consistent working boundaries, project context, and completion standards in every conversation. The templates are designed to reduce repeated prompts, missed constraints, and unnecessary rework.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![Templates: 4](https://img.shields.io/badge/Templates-4-blue)](#rule-types)
-[![Download ZIP](https://img.shields.io/badge/Download-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
 
 ![Agent Default Rules](Resource/cover.png)
 
