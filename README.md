@@ -1,6 +1,8 @@
 # Agent Default Rules
 
-<a><img alt="English (current language)" src="https://img.shields.io/badge/English-grey"></a> [![切换到简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](zh-CN/README.md) [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Templates: 4](https://img.shields.io/badge/Templates-4-blue)](#rule-types) [![Download ZIP](https://img.shields.io/badge/Download-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
+English | [简体中文](zh-CN/README.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Templates: 4](https://img.shields.io/badge/Templates-4-blue)](#rule-types) [![Download ZIP](https://img.shields.io/badge/Download-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
 
 Reusable, bilingual `AGENTS.md` templates for coding, research, image generation, and product design.
 
