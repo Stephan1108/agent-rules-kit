@@ -6,16 +6,20 @@
 
 将一份规则文件加入项目，即可让 AI Agent 在每个新对话中获得一致的工作边界、项目上下文和完成标准。这些模板旨在减少重复提示、规则遗漏和无关返工。
 
+[![许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue)](../LICENSE)
+[![模板：4 类](https://img.shields.io/badge/%E6%A8%A1%E6%9D%BF-4%20%E7%B1%BB-blue)](#规则分类)
+[![下载 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
+
 ![Agent Default Rules](../Resource/cover.png)
 
 ## 快速开始
 
 1. 根据任务选择规则文件：
 
-   - [General AGENTS.md](General/AGENTS.md)
-   - [Coding AGENTS.md](Coding/AGENTS.md)
-   - [Image AGENTS.md](Image/AGENTS.md)
-   - [Product Design AGENTS.md](Product-Design/AGENTS.md)
+   - **General** · [查看模板](General/AGENTS.md) · [获取原文](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/zh-CN/General/AGENTS.md)
+   - **Coding** · [查看模板](Coding/AGENTS.md) · [获取原文](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/zh-CN/Coding/AGENTS.md)
+   - **Image** · [查看模板](Image/AGENTS.md) · [获取原文](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/zh-CN/Image/AGENTS.md)
+   - **Product Design** · [查看模板](Product-Design/AGENTS.md) · [获取原文](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/zh-CN/Product-Design/AGENTS.md)
 
 2. 将所选文件以 `AGENTS.md` 为文件名放入项目根目录：
 

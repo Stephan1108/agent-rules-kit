@@ -6,16 +6,20 @@ Reusable, bilingual `AGENTS.md` templates for coding, research, image generation
 
 Add one rules file to your project to give AI agents consistent working boundaries, project context, and completion standards in every conversation. The templates are designed to reduce repeated prompts, missed constraints, and unnecessary rework.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![Templates: 4](https://img.shields.io/badge/Templates-4-blue)](#rule-types)
+[![Download ZIP](https://img.shields.io/badge/Download-ZIP-brightgreen?logo=github)](https://github.com/Stephan1108/agent-rules-kit/archive/refs/heads/main.zip)
+
 ![Agent Default Rules](Resource/cover.png)
 
 ## Quick Start
 
 1. Choose the rules file that matches your task:
 
-   - [General AGENTS.md](English/General/AGENTS.md)
-   - [Coding AGENTS.md](English/Coding/AGENTS.md)
-   - [Image AGENTS.md](English/Image/AGENTS.md)
-   - [Product Design AGENTS.md](English/Product-Design/AGENTS.md)
+   - **General** · [View template](English/General/AGENTS.md) · [Raw file](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/English/General/AGENTS.md)
+   - **Coding** · [View template](English/Coding/AGENTS.md) · [Raw file](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/English/Coding/AGENTS.md)
+   - **Image** · [View template](English/Image/AGENTS.md) · [Raw file](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/English/Image/AGENTS.md)
+   - **Product Design** · [View template](English/Product-Design/AGENTS.md) · [Raw file](https://raw.githubusercontent.com/Stephan1108/agent-rules-kit/main/English/Product-Design/AGENTS.md)
 
 2. Place the chosen file in the root of your project as `AGENTS.md`:
 
